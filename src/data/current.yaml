@@ -105,7 +105,7 @@ sponsorship:
           free shipping, and super fast turnaround.
     #- stickermule
 ticketing:
-  #link: https://www.billetweb.fr/shop.php?event=snowcamp-2026
+  link: https://www.billetweb.fr/snowcamp-2027-a-alpexpo
   sold_out: false
   price:
     conference: 110
