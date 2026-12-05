@@ -1,7 +1,9 @@
 ---
 export interface Props {
   title?: string;
-  frontmatter?: { title: string };
+  description?: string;
+  image?: string;
+  frontmatter?: { title: string; description?: string; image?: string };
 }
 
 import Footer from "../components/Footer.astro";
@@ -11,6 +13,7 @@ import "../styles/style.css";
 import "../styles/main.css";
 
 import Utils from "../utils.js";
+import type { LangFn } from "../lib/types";
 
 import current from "../data/current.yaml";
 import { currentSponsorCounts } from "../data/current-sponsors";
@@ -40,7 +43,35 @@ const timeline = Object.fromEntries(
   ]),
 );
 
-const { frontmatter, title } = Astro.props;
+const { frontmatter, title, description, image } = Astro.props;
+
+const dateRange = (locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).formatRange(
+    Utils.resolveDate(current.start_date, ey),
+    Utils.resolveDate(current.end_date, ey),
+  );
+
+const trad: { defaultDescription: LangFn<[]> } = {
+  defaultDescription: {
+    fr: () =>
+      `SnowCamp, conférence tech à Grenoble, ${dateRange("fr")} : conférences, ateliers et unconference sur les pistes.`,
+    en: () =>
+      `SnowCamp, tech conference in Grenoble, ${dateRange("en")}: talks, workshops and an unconference on the ski slopes.`,
+  },
+};
+
+const pageTitle = title ?? frontmatter?.title ?? "SnowCamp";
+const pageDescription =
+  description ?? frontmatter?.description ?? trad.defaultDescription[lang]();
+const pageImage = new URL(
+  image ?? frontmatter?.image ?? "/img/logo/SnowCampLogo500x500.png",
+  Astro.site,
+);
 ---
 
 <style>
@@ -138,7 +169,16 @@ const { frontmatter, title } = Astro.props;
       href="/img/favicon/favicon.avif"
     />
     <link rel="canonical" href={canonical} />
-    <title>{title ?? frontmatter?.title}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SnowCamp" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={pageImage} />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body lang={lang}>
     <header>
