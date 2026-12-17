@@ -7,32 +7,22 @@
 //   --out        output directory (default: public/slides/sponsors)
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import pptxgen from "pptxgenjs";
 import sharp from "sharp";
-import { parse } from "yaml";
-import {
-  buildCatalog,
-  groupByType,
-  resolveSponsors,
-} from "../src/data/sponsors.ts";
+import { loadCurrentSponsors, PUBLIC_DIR } from "./lib/current-sponsors.mjs";
+import { toRows } from "./lib/rows.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publicDir = join(root, "public");
 const tentLogo = "/img/alpes-snow-full-illustration-orig.png";
 
 const { values: args } = parseArgs({
   options: {
     "pptx-only": { type: "boolean", default: false },
-    out: { type: "string", default: join(publicDir, "slides", "sponsors") },
+    out: { type: "string", default: join(PUBLIC_DIR, "slides", "sponsors") },
   },
 });
-
-const readYaml = (relativePath) =>
-  parse(readFileSync(join(root, relativePath), "utf8"));
 
 // Slide height is fixed, only the width changes between ratios (inches).
 const SLIDE_HEIGHT = 7.5;
@@ -59,7 +49,7 @@ const FONT = "Arial";
 
 /** Converts a logo of `public/` to a trimmed PNG, with its pixel size. */
 const loadImage = async (publicPath) => {
-  const input = join(publicDir, publicPath);
+  const input = join(PUBLIC_DIR, publicPath);
   const image = sharp(input).trim({ threshold: 10 }).resize({
     width: 1200,
     height: 1200,
@@ -89,17 +79,6 @@ const fit = (image, x, y, w, h) => {
   const iw = image.width * scale;
   const ih = image.height * scale;
   return { x: x + (w - iw) / 2, y: y + (h - ih) / 2, w: iw, h: ih };
-};
-
-/** Splits `items` into balanced rows of at most `maxCols` items. */
-const toRows = (items, maxCols) => {
-  const rowCount = Math.ceil(items.length / maxCols);
-  const cols = Math.ceil(items.length / rowCount);
-  const rows = [];
-  for (let i = 0; i < items.length; i += cols) {
-    rows.push(items.slice(i, i + cols));
-  }
-  return { rows, cols };
 };
 
 const addSlide = (pptx, { width }, year, levels, tent) => {
@@ -205,10 +184,7 @@ const addSlide = (pptx, { width }, year, levels, tent) => {
   });
 };
 
-const catalog = buildCatalog(readYaml("src/data/sponsors.yaml").sponsors);
-const presence = readYaml("src/data/current-sponsors.yml").sponsors;
-const year = String(readYaml("src/data/current.yaml").start_date).slice(0, 4);
-const byType = groupByType(resolveSponsors(presence, catalog, "fr"));
+const { year, byType } = loadCurrentSponsors();
 
 const levels = [];
 for (const level of LEVELS) {

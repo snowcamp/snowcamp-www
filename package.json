@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "slides": "node scripts/build-sponsor-slides.mjs",
+    "slidesk": "node scripts/build-slidesk-sponsors.mjs",
     "check:i18n": "node scripts/check-i18n-pages.mjs",
     "http-server": "npm run build && http-server dist",
     "fmt": "prettier . --write",

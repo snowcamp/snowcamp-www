@@ -26,5 +26,6 @@ jobs:
       - run: npm test
       # PPTX only: the LibreOffice conversions run at deploy.
       - run: npm run slides -- --pptx-only
+      - run: npm run slidesk
       - run: npx astro check
       - run: npx astro build
