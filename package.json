@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "slides": "node scripts/build-sponsor-slides.mjs",
     "check:i18n": "node scripts/check-i18n-pages.mjs",
     "http-server": "npm run build && http-server dist",
     "fmt": "prettier . --write",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@rollup/plugin-yaml": "^5.0.0",
     "js-yaml": "^5.2.2",
+    "pptxgenjs": "^4.0.1",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-brace-style": "^0.10.3",

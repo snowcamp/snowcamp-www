@@ -1,7 +1,16 @@
 ---
 import Redirect from "../layouts/Redirect.astro";
+import Utils from "../utils";
+import type { Translation } from "../lib/types";
+
+// The sponsor slides are listed in the speakers guide.
+const lang = Utils.getLang(Astro.url);
+const anchor: Translation = {
+  fr: "#dois-je-mettre-des-informations-liees-a-la-conference-dans-mes-slides",
+  en: "#should-i-include-conference-related-information-in-my-slides",
+};
 ---
 
 <Redirect
-  target="https://drive.google.com/drive/folders/1srAvPWH0V-oKSEPLK3x8YDoXyafJCfts?usp=sharing"
+  target={Utils.url(["speakers-guide"], { lang, anchor: anchor[lang] })}
 />

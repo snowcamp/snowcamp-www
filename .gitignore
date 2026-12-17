@@ -1,5 +1,7 @@
 # build output
 dist/
+# generated at deploy by scripts/build-sponsor-slides.mjs
+public/slides/sponsors/
 
 # generated types
 .astro/

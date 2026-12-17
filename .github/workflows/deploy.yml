@@ -20,6 +20,19 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # LibreOffice converts the generated PPTX to ODP, PDF and PNG.
+      - name: Install LibreOffice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress
+      # Written to public/slides/sponsors, published by the Astro build below.
+      - name: Generate sponsor slides
+        run: npm run slides
       - name: Install, build, and upload your site
         uses: withastro/action@v6
 
