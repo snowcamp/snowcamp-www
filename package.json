@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "slides": "node scripts/build-sponsor-slides.mjs",
     "slidesk": "node scripts/build-slidesk-sponsors.mjs",
+    "png-logos": "node scripts/build-png-logos.mjs",
     "check:i18n": "node scripts/check-i18n-pages.mjs",
     "http-server": "npm run build && http-server dist",
     "fmt": "prettier . --write",

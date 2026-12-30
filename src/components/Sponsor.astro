@@ -5,7 +5,10 @@ interface Props {
   img: string;
 }
 
+import { logoSources } from "../data/logos";
+
 const { href, title, img } = Astro.props;
+const { source, src } = logoSources(img);
 ---
 
 <style>
@@ -27,6 +30,10 @@ const { href, title, img } = Astro.props;
     justify-content: center;
     border: 3px solid transparent;
   }
+  picture {
+    /* keeps the img laid out as a direct child of its container */
+    display: contents;
+  }
   img {
     max-height: 100px;
   }
@@ -40,10 +47,16 @@ const { href, title, img } = Astro.props;
   {
     href ? (
       <a href={href}>
-        <img src={img} loading="lazy" alt={title} />
+        <picture>
+          {source && <source srcset={source.srcset} type={source.type} />}
+          <img src={src} loading="lazy" alt={title} />
+        </picture>
       </a>
     ) : (
-      <img src={img} loading="lazy" alt={title} />
+      <picture>
+        {source && <source srcset={source.srcset} type={source.type} />}
+        <img src={src} loading="lazy" alt={title} />
+      </picture>
     )
   }
 </div>

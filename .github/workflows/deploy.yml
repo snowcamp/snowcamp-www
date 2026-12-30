@@ -33,6 +33,9 @@ jobs:
       # Written to public/slides/sponsors, published by the Astro build below.
       - name: Generate sponsor slides
         run: npm run slides
+      # PNG fallbacks next to the AVIF/SVG logos, published by the Astro build below.
+      - name: Generate PNG logos
+        run: npm run png-logos
       - name: Install, build, and upload your site
         uses: withastro/action@v6
 
